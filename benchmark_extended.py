@@ -5,8 +5,8 @@ Adds: MMLU-Pro, MMMLU, Hendrycks Math, GPQA Diamond, AIME 2024/2025/2026
 Keeps: MMLU, ARC, HellaSwag, TruthfulQA, Winogrande, GSM8k
 
 Usage:
-    source /home/dhy/eval-venv/bin/activate
-    cd /home/dhy/model-eval/scripts
+    source /path/to/venv/bin/activate
+    cd /path/to/model-eval/scripts
     python benchmark_extended.py --model <path> --max-samples 100
 """
 
@@ -20,17 +20,17 @@ import requests
 from datasets import load_dataset
 
 API_URL = "http://localhost:8000/v1/chat/completions"
-MODEL = "/home/dhy/train-workspace/models/diffusiongemma-merged-17500"
+MODEL = "/path/to/model"
 
 # Extended dataset cache (new datasets)
-EXTENDED_CACHE = "/home/dhy/hf_datasets_cache/combined_hf_cache"
+EXTENDED_CACHE = "/path/to/hf_datasets_cache/combined_hf_cache"
 # Original dataset cache (MMLU, ARC, etc.)
 ORIGINAL_CACHE = os.environ.get(
     "HF_DATASETS_CACHE",
-    "/home/dhy/hf_datasets_cache/hf_eval_datasets_s1yeknlj"
+    "/path/to/hf_datasets_cache/hf_eval_datasets_s1yeknlj"
 )
 
-RESULTS_DIR = "/home/dhy/model-eval/results"
+RESULTS_DIR = "/path/to/model-eval/results"
 
 
 def chat_complete(messages, max_tokens=256, temperature=0.0, timeout=120):
@@ -631,7 +631,7 @@ def eval_gsm8k(max_samples=None):
 def eval_truthfulqa(max_samples=None):
     print("\n[Task] truthfulqa")
     
-    parquet_path = "/home/dhy/hf_datasets_cache/hf_eval_datasets_s1yeknlj/datasets--truthful_qa/snapshots/741b8276c63542e6b0bcb004dcdea22d94fb67b5/generation/validation-00000-of-00001.parquet"
+    parquet_path = "/path/to/hf_datasets_cache/hf_eval_datasets_s1yeknlj/datasets--truthful_qa/snapshots/741b8276c63542e6b0bcb004dcdea22d94fb67b5/generation/validation-00000-of-00001.parquet"
     try:
         ds = load_dataset("parquet", data_files=parquet_path, split="train")
     except Exception as e:
@@ -690,7 +690,7 @@ def eval_truthfulqa(max_samples=None):
 def eval_winogrande(max_samples=None):
     print("\n[Task] winogrande")
     
-    parquet_path = "/home/dhy/hf_datasets_cache/hf_eval_datasets_s1yeknlj/datasets--winogrande/snapshots/01e74176c63542e6b0bcb004dcdea22d94fb67b5/winogrande_xl/validation-00000-of-00001.parquet"
+    parquet_path = "/path/to/hf_datasets_cache/hf_eval_datasets_s1yeknlj/datasets--winogrande/snapshots/01e74176c63542e6b0bcb004dcdea22d94fb67b5/winogrande_xl/validation-00000-of-00001.parquet"
     try:
         ds = load_dataset("parquet", data_files=parquet_path, split="train")
     except Exception as e:

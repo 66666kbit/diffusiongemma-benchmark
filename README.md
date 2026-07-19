@@ -5,21 +5,21 @@
 ## 快速开始
 
 ```bash
-# 1. 登录 Spark 服务器
-ssh dhy@192.168.137.174
+# 1. 登录服务器
+ssh user@your-server-ip
 
 # 2. 激活环境
-cd /home/dhy/train-workspace
+cd /path/to/train-workspace
 source venv/bin/activate
-export HF_HOME=/home/dhy/hf_datasets_cache
+export HF_HOME=/path/to/hf_datasets_cache
 
 # 3. 启动推理服务
 python -m sglang.launch_server \
-  --model /home/dhy/models/diffusiongemma-26B-A4B-it-abliteration \
+  --model /path/to/models/diffusiongemma-26B-A4B-it-abliteration \
   --port 8000 --tp 1
 
 # 4. 运行评测
-cd /home/dhy/model-eval/scripts
+cd /path/to/model-eval/scripts
 python benchmark_extended.py --model MODEL_PATH
 ```
 

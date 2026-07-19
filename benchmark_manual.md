@@ -3,16 +3,15 @@
 > 适用对象：负责模型评测的会话/Agent
 > 文档版本：v1.0
 > 更新日期：2026-07-19
-> 服务器：Spark (192.168.137.174)
 
 ---
 
 ## 一、环境准备
 
-### 1.1 登录 Spark
+### 1.1 登录服务器
 
 ```bash
-ssh dhy@192.168.137.174
+ssh user@your-server-ip
 ```
 
 ### 1.2 激活虚拟环境
@@ -20,7 +19,7 @@ ssh dhy@192.168.137.174
 **注意：必须使用 `venv`（不是 `venv_cu130`），因为 `datasets==3.6.0` 安装在此环境中**
 
 ```bash
-cd /home/dhy/train-workspace
+cd /path/to/train-workspace
 source venv/bin/activate
 ```
 
@@ -33,12 +32,12 @@ python3 -c "import datasets; print(datasets.__version__)"
 ### 1.3 设置 HF_HOME（避免权限问题）
 
 ```bash
-export HF_HOME=/home/dhy/hf_datasets_cache
+export HF_HOME=/path/to/hf_datasets_cache
 ```
 
 建议添加到 `~/.bashrc`：
 ```bash
-echo 'export HF_HOME=/home/dhy/hf_datasets_cache' >> ~/.bashrc
+echo 'export HF_HOME=/path/to/hf_datasets_cache' >> ~/.bashrc
 ```
 
 ---
@@ -46,7 +45,7 @@ echo 'export HF_HOME=/home/dhy/hf_datasets_cache' >> ~/.bashrc
 ## 二、评测脚本位置
 
 ```
-/home/dhy/model-eval/scripts/benchmark_extended.py
+/path/to/model-eval/scripts/benchmark_extended.py
 ```
 
 脚本已配置为**离线模式**，所有数据集已预下载到缓存目录，评测时无需联网。
@@ -83,9 +82,9 @@ echo 'export HF_HOME=/home/dhy/hf_datasets_cache' >> ~/.bashrc
 ### 3.2 数据集缓存位置
 
 ```
-/home/dhy/hf_datasets_cache/combined_hf_cache/          # 新部署数据集
-/home/dhy/hf_datasets_cache/hf_eval_datasets_s1yeknlj/  # 原有数据集
-/home/dhy/hf_datasets_cache/hub/                         # CRUXEval, LongBench
+/path/to/hf_datasets_cache/combined_hf_cache/          # 新部署数据集
+/path/to/hf_datasets_cache/hf_eval_datasets_s1yeknlj/  # 原有数据集
+/path/to/hf_datasets_cache/hub/                         # CRUXEval, LongBench
 ```
 
 ---
@@ -95,10 +94,10 @@ echo 'export HF_HOME=/home/dhy/hf_datasets_cache' >> ~/.bashrc
 ### 4.1 完整评测（全部 19 项）
 
 ```bash
-cd /home/dhy/model-eval/scripts
-source /home/dhy/train-workspace/venv/bin/activate
+cd /path/to/model-eval/scripts
+source /path/to/train-workspace/venv/bin/activate
 
-export HF_HOME=/home/dhy/hf_datasets_cache
+export HF_HOME=/path/to/hf_datasets_cache
 
 python benchmark_extended.py \
   --model /path/to/your/model \
@@ -149,11 +148,11 @@ python benchmark_extended.py \
 ### 5.1 使用 SGLang 启动
 
 ```bash
-source /home/dhy/train-workspace/venv/bin/activate
+source /path/to/train-workspace/venv/bin/activate
 
 python -m sglang.launch_server \
-  --model /home/dhy/models/diffusiongemma-26B-A4B-it-abliteration \
-  --lora-paths /home/dhy/train-workspace/outputs/staged_s1/checkpoint-latest \
+  --model /path/to/models/diffusiongemma-26B-A4B-it-abliteration \
+  --lora-paths /path/to/train-workspace/outputs/staged_s1/checkpoint-latest \
   --port 8000 --tp 1
 ```
 
@@ -161,7 +160,7 @@ python -m sglang.launch_server \
 
 ```bash
 python -m vllm.entrypoints.openai.api_server \
-  --model /home/dhy/models/diffusiongemma-26B-A4B-it-abliteration \
+  --model /path/to/models/diffusiongemma-26B-A4B-it-abliteration \
   --port 8000 \
   --tensor-parallel-size 1
 ```
@@ -178,7 +177,7 @@ curl http://localhost:8000/v1/models
 
 | 参数 | 默认值 | 说明 |
 |------|--------|------|
-| `--model` | `/home/dhy/train-workspace/models/diffusiongemma-merged-17500` | 模型路径或名称 |
+| `--model` | `/path/to/model` | 模型路径或名称 |
 | `--api-url` | `http://localhost:8000/v1/chat/completions` | OpenAI-compatible API 地址 |
 | `--max-samples` | None（全部） | 每个任务的最大样本数 |
 | `--tasks` | None（全部） | 指定要运行的任务列表 |
@@ -213,7 +212,7 @@ Total time: 45.3 minutes
 
 结果自动保存到：
 ```
-/home/dhy/model-eval/results/
+/path/to/model-eval/results/
 ```
 
 文件名格式：
@@ -268,7 +267,7 @@ Total time: 45.3 minutes
 
 **解决**：确保激活了正确的虚拟环境
 ```bash
-source /home/dhy/train-workspace/venv/bin/activate
+source /path/to/train-workspace/venv/bin/activate
 # 不是 venv_cu130！
 ```
 
@@ -276,7 +275,7 @@ source /home/dhy/train-workspace/venv/bin/activate
 
 **解决**：datasets 库版本不对，需要降级到 3.6.0
 ```bash
-source /home/dhy/train-workspace/venv/bin/activate
+source /path/to/train-workspace/venv/bin/activate
 pip install 'datasets==3.6.0'
 ```
 
@@ -284,7 +283,7 @@ pip install 'datasets==3.6.0'
 
 **解决**：设置 HF_HOME 环境变量
 ```bash
-export HF_HOME=/home/dhy/hf_datasets_cache
+export HF_HOME=/path/to/hf_datasets_cache
 ```
 
 ### Q4: 推理服务启动失败
@@ -312,11 +311,11 @@ python benchmark_extended.py --model MODEL --max-samples 50
 
 ```bash
 # 1. 登录
-ssh dhy@192.168.137.174
+ssh user@your-server-ip
 
 # 2. 激活环境
-cd /home/dhy/train-workspace && source venv/bin/activate
-export HF_HOME=/home/dhy/hf_datasets_cache
+cd /path/to/train-workspace && source venv/bin/activate
+export HF_HOME=/path/to/hf_datasets_cache
 
 # 3. 启动推理服务（如未启动）
 python -m sglang.launch_server \
@@ -324,11 +323,11 @@ python -m sglang.launch_server \
   --port 8000 --tp 1
 
 # 4. 运行完整评测
-cd /home/dhy/model-eval/scripts
+cd /path/to/model-eval/scripts
 python benchmark_extended.py --model MODEL_PATH
 
 # 5. 查看结果
-cat /home/dhy/model-eval/results/*_extended_results.json
+cat /path/to/model-eval/results/*_extended_results.json
 ```
 
 ---
